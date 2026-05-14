@@ -1,0 +1,13 @@
+@theme {
+  --color-gray-dark: #1f2937;
+  --color-gray-mid: #6b7280;
+  --color-gray-light: #d1d5db;
+
+  --color-red: #ef4444;
+  --color-red-dark: #dc2626;
+  --color-red-darker: #b91c1c;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+}
