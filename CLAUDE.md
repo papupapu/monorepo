@@ -47,6 +47,26 @@ Every new component requires ALL of these steps:
 
 Missing step 5 means the granular import path (`@mine/ui/MyComponent`) won't resolve.
 
+### Client vs server components
+
+Components that use React hooks (`useState`, `useRef`, etc.) must declare a client boundary. Add `"use client"` as the first line of their `index.ts` (not the component file — tsup's chunk splitting strips directives from implementation files):
+
+```ts
+// packages/ui/src/components/MyComponent/index.ts
+"use client";
+export { MyComponent } from "./MyComponent";
+```
+
+The barrel (`src/index.ts`) already has `"use client"` at the top because it mixes client and server components in one flat module graph — this is unavoidable with chunk splitting. The consequence:
+
+| Import | RSC behavior |
+|--------|-------------|
+| `import { X } from "@mine/ui"` | Always client — the barrel is a client module |
+| `import { X } from "@mine/ui/Icon"` | Server-compatible if `Icon/index.ts` has no `"use client"` |
+| `import { X } from "@mine/ui/TextInput"` | Client boundary (declared in its `index.ts`) |
+
+Rule: if a component has no hooks and could render on the server, do NOT add `"use client"` to its `index.ts`. Consumers who need server rendering should use the granular import path.
+
 ## Architecture rules — do not break
 
 - `packages/ui/package.json` must have `"sideEffects": false` for tree-shaking

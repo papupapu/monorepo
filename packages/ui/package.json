@@ -33,6 +33,11 @@
       "types": "./dist/Spinner/index.d.ts",
       "import": "./dist/Spinner/index.mjs",
       "require": "./dist/Spinner/index.cjs"
+    },
+    "./Textarea": {
+      "types": "./dist/Textarea/index.d.ts",
+      "import": "./dist/Textarea/index.mjs",
+      "require": "./dist/Textarea/index.cjs"
     }
   },
   "files": ["dist"],

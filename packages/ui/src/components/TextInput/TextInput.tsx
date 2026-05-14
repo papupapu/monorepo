@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState, type ChangeEvent, type InputHTMLAttributes } from "react";
 import { Icon } from "../Icon/Icon";
 import { IconButton } from "../IconButton/IconButton";

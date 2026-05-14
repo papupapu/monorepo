@@ -7,7 +7,7 @@ export default defineConfig({
   splitting: true,
   clean: true,
   external: ["react", "react-dom"],
-  outExtension({ format }) {
+outExtension({ format }) {
     return { js: format === "esm" ? ".mjs" : ".cjs" };
   },
 });
